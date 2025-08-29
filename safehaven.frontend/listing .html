@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" type="text/css" href="safe.haven.css">
+  <title>Safe Haven - Orphanage Listings</title>
+  <style>
+ /* 🔹 Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+}
+
+/* 🔹 Connect Section */
+.connect {
+  margin-top: 69px;
+  padding-top: 30px;
+}
+
+.donating-stuff {
+  padding-left: 55px;
+  align-items: right;
+}
+
+.donating-stuff img {
+  padding-left: 60%;
+}
+
+/* 🔹 Layout */
+main {
+  display: flex;
+  padding: 80px;
+  gap: 20px;
+}
+
+/* 🔹 Listing Grids */
+.listings,
+.listings-2{
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.orphanagesContainer .card{
+	  grid-template-columns: repeat( 2, minmax(250px, 1fr));
+}
+.listings-2 {
+  margin-left: 5%;
+}
+
+/* 🔹 Card Styles (works for both orphanage-card & card) */
+.card,
+.orphanage-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.card:hover,
+.orphanage-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card img,
+.orphanage-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* 🔹 Card Content */
+.card h3,
+.orphanage-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: #000;
+}
+
+.card p,
+.orphanage-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+/* 🔹 Card Actions */
+.card .actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+/* 🔹 Buttons */
+.btn-details {
+  background-color: #2ca6b0;
+  color: #000;
+  margin-top: 12px;
+
+}
+
+.btn-details:hover {
+  background-color: #218a92;
+}
+
+.btn-donate,
+.donate-btn {
+  background-color: #333;
+  color: #fff;
+  display: inline-block;
+  margin-top: 10px;
+
+  text-decoration: none;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.btn-donate:hover,
+.donate-btn:hover {
+  background-color: #111;
+}
+  	.resetOrphanages{
+		height: 34px;
+		  background:#90b3c4;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+   border-radius: 28px;
+width: 20%;
+
+margin: 20px;
+	}
+/* 🔹 Responsive */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Header -->
+ 	<div class="top_bar">
+		<div class="logo">
+			<a href="safe.haven.html" >
+			<img src="download.png" height="110px" width="110px" alt="logo">
+		</a>
+		</div>
+
+		<div class="web_name">
+			<a href="safe.haven.html" class="nav-link" style="color: black;">
+			<p>SAFE HAVEN</p>
+			</a>
+		</div>
+
+	<div class="search-box">
+			<input type="text"  id="searchInput" placeholder="Search for pages..." >
+			<label for="" class="icons">
+				<i class='bx bx-search-alt'></i>
+			</label>
+		</div>
+		<div id="searchResults"  class="search-results"></div>
+		<div class="menu">
+			<i class='bx bx-menu menu-icon'></i>
+		</div>
+
+		<div class="side_bar">
+			<div class="web_name1">
+				<i class='bx bx-menu menu-icon'></i>
+				<span>SAFE HAVEN</span>
+			</div>
+			<div class="side_bar_inner">
+				<ul>
+					<li class="list">
+						<a href="safe.haven.html" class="nav-link">
+							<i class='bx bx-home-heart icon'></i>
+							<span class="link">Home</span>
+						</a>
+					</li>
+					<li class="list">
+						<a href="About us.html" class="nav-link">
+							<i class='bx bxs-user-check icon'></i>
+							<span class="link">About Us </span></a>
+						<div class="dropdown-menu">
+					</li>
+					<li class="list">
+						<a href="donation-form.html" class="nav-link">
+							<i class='bx bx-donate-heart icon'></i>
+							<span class="link">Donate Now!</span>
+						</a>
+					</li>
+
+
+
+					<li class="list">
+						<a href="" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Where To Donate<i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">donation center<i class='bx bxs-right-arrow'></i></span>
+									</a>
+								
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">orphanages<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li class="list">
+						<a href="FAQ.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">FAQ</span>
+						</a>
+					</li>
+	<li class="list">
+						<a href="contact-us1.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Contact us</i></span>
+						</a>
+
+					</li>
+						<li class="list">
+						<a href="news.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Review</i></span>
+						</a>
+
+					</li>
+					<li class="list">
+						<a href="#" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Login/SignUp <i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="signup.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As a User</span>
+									</a>
+								</li>
+
+							</ul>
+					
+							<ul>
+								<li class="list">
+									<a href="org-reg.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As an Organization</span>
+									</a>
+								</li>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<div class="bottom-content">
+					<h3>CONTACTS</h3>
+					<p>📍 Sialkot, Punjab 51310</p>
+					<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+					<p>📞 052-6078639</p>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<section class="overlay"></section>
+
+  <!-- 🔹 Main Layout -->
+	<div class="connect">
+		<div class="donate-container">
+			<div class="donate-button">
+				<h4>Connects Nonprofits, Donors, & Companies in Every Country</h4>
+				<a href="donation-form.html" class="nav-link">
+				<button class="donate-bot">DONATE NOW ❤</button>
+			</a>
+			</div>
+			<div class="donating-stuff">
+			<img src="helping.png" height="300px">
+			</div>
+		</div>
+	</div>
+  <main>
+   
+
+    <!-- Orphanage Listings -->
+    <section class="listings">
+   <div class="orphanagesContainer" id="orphanagesContainer" ></div> 
+    <div class="card">
+        <img src="orphange-1.jpeg" alt="Orphanage 1">
+        <h3>Bright Future Orphanage</h3>
+        <p>A loving home that supports 100+ children with care and education.</p>
+        <div class="actions">
+       <a href="orphanage.html"><button class="btn-details">View Details</button></a>
+       <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="orphange-2.jpeg" alt="Orphanage 2">
+        <h3>Hope Home</h3>
+        <p>Providing shelter and opportunities to children in need.</p>
+        <div class="actions">
+    <a href="orphanage.html"><button class="btn-details">View Details</button></a>
+          <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <img src="orphange-3.jpeg" alt="Orphanage 3">
+        <h3>Safe Nest</h3>
+        <p>A safe place for every child to dream, grow, and thrive.</p>
+        <div class="actions">
+  <a href="orphanage.html"><button class="btn-details">View Details</button></a>
+           <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+<button id="resetOrphanages" class="resetOrphanages">Reset All Messages</button>
+    </section>
+    </section>
+    <!-- Donation Listings -->
+       <section class="listings-2">
+      <!-- Card 1 -->
+      <div class="card">
+        <img src="orphange-1.jpeg" alt="Orphanage 1">
+        <h3>Bright Future Orphanage</h3>
+        <p>A loving home that supports 100+ children with care and education.</p>
+        <div class="actions">
+       <a href="donation-center-page.html"><button class="btn-details">View Details</button></a>
+       <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="orphange-2.jpeg" alt="Orphanage 2">
+        <h3>Hope Home</h3>
+        <p>Providing shelter and opportunities to children in need.</p>
+        <div class="actions">
+    <a href="donation-center-page.html"><button class="btn-details">View Details</button></a>
+          <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <img src="orphange-3.jpeg" alt="Orphanage 3">
+        <h3>Safe Nest</h3>
+        <p>A safe place for every child to dream, grow, and thrive.</p>
+        <div class="actions">
+  <a href="donation-center-page.html"><button class="btn-details">View Details</button></a>
+           <a href="donation-form.html"><button class="btn-donate">Donate</button></a>
+        </div>
+      </div>
+<button id="resetOrphanages" class="resetOrphanages">Reset All Messages</button>
+    </section>
+  </main>
+
+<footer>
+		<div class="footer-container">
+			<div class="footer-logo">
+				<h2>SAFE HAVEN</h2>
+				<p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation
+					centers near you.</p>
+					<a href="donation-form.html" class="nav-link">
+			<a href="donation-form.html" class="nav-link">
+				<button class="donate-btn">DONATE NOW ❤</button>
+					</a>
+					</a>
+			</div>
+			<div class="footer-section">
+				<h3>CONTACTS</h3>
+				<p>📍 Sialkot, Punjab 51310</p>
+				<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+				<p>📞 052-6078639</p>
+
+			</div>
+
+			<div class="footer-section">
+				<h3>NONPROFITS</h3>
+				<ul>
+					<li><a href="#"> Nonprofit Resources</a></li>
+					<li><a href="#">Corporate Giving Resources</a></li>
+					<li><a href="#">Corporate Gift Cards</a></li>
+					<li><a href="#">CSR Made Simple</a></li>
+					<li><a href="#">Start an Application</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h3>DONORS</h3>
+				<ul>
+					<li><a href="#">Give or Redeem Gift Cards</a></li>
+					<li><a href="#">Donate in Honor</a></li>
+					<li><a href="#">Project of the Month Club</a></li>
+					<li><a href="#">Start a Fundraiser</a></li>
+					<li><a href="#">Donor Resources</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>Terms of Use | Privacy Environmental Policy</p>
+			<p>Copyright © 2024 Safehaven by <a href="#">3idiots</a>. All Rights Reserved.</p>
+
+		</div>
+	</footer>
+	<script>
+const navBar = document.querySelector(".top_bar"),
+			menuBtns = document.querySelectorAll(".menu-icon"),
+			overlay = document.querySelector(".overlay");
+			  const sidebar = document.querySelector('.side_bar');
+
+
+		menuBtns.forEach((menuBtn) => {
+			menuBtn.addEventListener("click", () => {
+				navBar.classList.toggle("open");
+				   overlay.classList.toggle('open');
+			});
+		});
+
+			   overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+		navBar.classList.remove("open");
+		});
+	const siteIndex = [
+    { title: "Home", url: "safe.haven.html"},
+    { title: "About us", url: "About us.html" },
+    { title: "Donations", url: "donation-form.html"},
+    { title: "Where To Donate", url: "listing .html"},
+    { title: "Orphanage", url: "orphanage.html" },
+    { title: "Donation-center", url: "donation-center-page.html"},
+    { title: "Review", url: "news.html"},
+    { title: "Contact-us", url: "contact-us1.html"},
+    { title: "Signup as user", url: "signup.html"},
+    { title: "Login as user", url: "signup.html"},
+    { title: "Signup as an organization", url: "org-reg.html"},
+    { title: "Login as organization", url: "signup.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", () => {
+    const query = searchInput.value.toLowerCase();
+    searchResults.innerHTML = "";
+
+    if (query.length === 0) {
+        searchResults.classList.remove("show");
+        return;
+    }
+
+    const filtered = siteIndex.filter(item => item.title.toLowerCase().includes(query));
+
+    filtered.forEach(item => {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title;
+        searchResults.appendChild(link);
+    });
+
+    if (filtered.length > 0) {
+        searchResults.classList.add("show");
+    } else {
+        searchResults.classList.remove("show");
+    }
+});
+    const container = document.getElementById("orphanagesContainer");
+    const orphanages = JSON.parse(localStorage.getItem("orphanages")) || [];
+
+      orphanages.forEach(o => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+          <img src="${o.image}" alt="${o.name}">
+          <h3>${o.name}</h3>
+          <p>${o.description}</p>
+		            <div class="actions">
+            <a href="${o.detailsLink}"><button class="btn-details">View Details</button></a>
+            <a href="${o.donateLink}"><button class="btn-donate">Donate</button></a>
+          </div>
+
+        `;
+        container.appendChild(card);
+      });
+document.getElementById("resetOrphanages").addEventListener("click", function() {
+    if (confirm("Are you sure you want to delete all orphanages?")) {
+        localStorage.removeItem("orphanages"); // Clear orphanages from localStorage
+        const container = document.getElementById("orphanagesContainer");
+        container.innerHTML = "<p>No orphanages available.</p>";
+        alert("All orphanages have been cleared.");
+    }
+});
+	</script>
+</body>
+</html>

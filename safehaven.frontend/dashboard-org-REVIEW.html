@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="user-dashboard.css">
+  	<link rel="stylesheet" type="text/css" href="dashboard-org-REVIEW.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" type="text/css" href="safe.haven.css">
+    
+	<title>organization dashboard</title>
+</head>
+<body>
+
+    <div class="background-wrapper">
+    <div class="dashboard-container">	
+    <section class="user-info">
+    <div class="avatar"><img src="logo.jpg" alt=""></div>
+    <div class="user-details">
+      <p><strong>SOS VILLAGE</strong></p>
+      <p>Last Checked 17 sec ago</p>
+     
+    </div>
+  </section>
+
+  <!-- Main Dashboard Area -->
+  <main class="dashboard">
+    <aside class="sidebar">
+      <ul>
+        <li class="list">
+			<a href="dashboard-org.html" class="nav-link">
+			<span class="link">Dashboard</span>
+		</a></li>
+		  <li class="list">
+			<a href="donationhistry-org.html" class="nav-link">
+			<span class="link">Donation History</span>
+		</a></li>
+		  <li class="list">
+						<a href="dashboard-editpage.html" class="nav-link">
+			<span class="link">Edit Profile</span>
+		</a></li>
+		  <li class="list">
+			<a href="org.html" class="nav-link">
+			<span class="link"> Create web-page</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-org-REVIEW.html" class="nav-link">
+			<span class="link">Review</span>
+		</a></li>
+			  <li class="list">
+			<a href="dashboard-org-contact.html" class="nav-link">
+			<span class="link">Complain</span>
+		</a></li>
+      </ul>
+    </aside>
+
+  <main class="uaa">
+      <h1 class="cards">Orphanage Reviews</h1>
+    <div class="reviews-container" id="reviewsContainer">
+      <!-- Sample review card -->
+      <div class="review-card">
+        <h3>Sample Orphanage</h3>
+        <div class="stars">★★★★☆</div>
+        <p>This is a sample review to show the layout and styling of the review card.</p>
+      </div>
+    </div>
+  </main>
+
+  </main>
+</div>
+</div>
+  <!-- Footer -->
+ 
+	<footer>
+		<div class="footer-container">
+			<div class="footer-logo">
+				<h2>SAFE HAVEN</h2>
+				<p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation
+					centers near you.</p>
+					<a href="donation-form.html" class="nav-link">
+				<button class="donate-btn">DONATE NOW ❤</button>
+					</a>
+			</div>
+			<div class="footer-section">
+				<h3>CONTACTS</h3>
+				<p>📍 Sialkot, Punjab 51310</p>
+				<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+				<p>📞 052-6078639</p>
+
+			</div>
+
+			<div class="footer-section">
+				<h3>NONPROFITS</h3>
+				<ul>
+					<li><a href="#"> Nonprofit Resources</a></li>
+					<li><a href="#">Corporate Giving Resources</a></li>
+					<li><a href="#">Corporate Gift Cards</a></li>
+					<li><a href="#">CSR Made Simple</a></li>
+					<li><a href="#">Start an Application</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h3>DONORS</h3>
+				<ul>
+					<li><a href="#">Give or Redeem Gift Cards</a></li>
+					<li><a href="#">Donate in Honor</a></li>
+					<li><a href="#">Project of the Month Club</a></li>
+					<li><a href="#">Start a Fundraiser</a></li>
+					<li><a href="#">Donor Resources</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>Terms of Use | Privacy Environmental Policy</p>
+			<p>Copyright © 2024 Safehaven by <a href="#">3idiots</a>. All Rights Reserved.</p>
+
+		</div>
+	</footer>
+<script>
+// Dummy reviews
+    const dummyReviews = [
+      { orphanage: "Sunshine Orphanage", rating: 5, comment: "Amazing place! Very caring staff." },
+      { orphanage: "Hope Home", rating: 4, comment: "Good facilities and friendly environment." },
+      { orphanage: "Little Stars", rating: 3, comment: "Nice, but can improve food quality." }
+    ];
+
+    const reviewsContainer = document.getElementById('reviewsContainer');
+
+    // Load reviews from localStorage or use dummy
+    let reviews = JSON.parse(localStorage.getItem('reviews'));
+    if (!reviews || reviews.length === 0) {
+      reviews = dummyReviews;
+      localStorage.setItem('reviews', JSON.stringify(reviews));
+    }
+
+    // Clear container first (to prevent duplicate sample card)
+    reviewsContainer.innerHTML = "";
+
+    // Render each review
+    reviews.forEach(review => {
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+
+      const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+
+      card.innerHTML = `
+        <h3>${review.orphanage}</h3>
+        <div class="stars">${stars}</div>
+        <p>${review.comment}</p>
+      `;
+
+      reviewsContainer.appendChild(card);
+    });
+    </script>
+</body>
+</html>

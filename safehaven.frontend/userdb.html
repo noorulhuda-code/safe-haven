@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="user-dashboard.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="safe.haven.css">
+</head>
+<body>
+
+<!-- Top Bar / Navigation -->
+<div class="top_bar">
+  <div class="logo">
+    <a href="safe.haven.html"><img src="download.png" height="110" width="110" alt="logo"></a>
+  </div>
+  <div class="web_name">
+    <a href="safe.haven.html" class="nav-link" style="color: black;"><p>SAFE HAVEN</p></a>
+  </div>
+  <div class="search-box">
+    <input type="text" placeholder="Search...">
+    <label class="icons"><i class='bx bx-search-alt'></i></label>
+  </div>
+  <div class="menu">
+    <i class='bx bx-menu menu-icon'></i>
+  </div>
+  <div class="side_bar">
+    <div class="web_name1">
+      <i class='bx bx-menu menu-icon'></i>
+      <span>SAFE HAVEN</span>
+    </div>
+    <div class="side_bar_inner">
+      <ul>
+        <li class="list"><a href="safe.haven.html" class="nav-link"><i class='bx bx-home-heart icon'></i><span class="link">Home</span></a></li>
+        <li class="list"><a href="About us.html" class="nav-link"><i class='bx bxs-user-check icon'></i><span class="link">About Us</span></a></li>
+        <li class="list"><a href="donation-form.html" class="nav-link"><i class='bx bx-donate-heart icon'></i><span class="link">Donate Now!</span></a></li>
+        <li class="list"><a href="listing .html" class="nav-link"><i class='bx bx-user icon'></i><span class="link">Where To Donate</span></a></li>
+        <li class="list"><a href="FAQ.html" class="nav-link"><i class='bx bx-user icon'></i><span class="link">FAQ</span></a></li>
+        <li class="list"><a href="contact-us1.html" class="nav-link"><i class='bx bx-user icon'></i><span class="link">Contact us</span></a></li>
+        <li class="list"><a href="news.html" class="nav-link"><i class='bx bx-user icon'></i><span class="link">Review</span></a></li>
+      </ul>
+      <div class="bottom-content">
+        <h3>CONTACTS</h3>
+        <p>📍 Sialkot, Punjab 51310</p>
+        <p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+        <p>📞 052-6078639</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="overlay"></section>
+
+<!-- Dashboard Container -->
+<div class="background-wrapper">
+  <div class="dashboard-container">
+    <section class="user-info">
+      <div class="avatar"><img src="avatar.jPEG" alt="User Avatar"></div>
+      <div class="user-details">
+        <p><strong id="userName">Guest</strong></p>
+        <p id="welcomeMsg">Welcome back!</p>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Area -->
+    <main class="dashboard">
+      <aside class="sidebar">
+        <ul>
+          <li><a href="userdb.html" class="nav-link"><span class="link">Dashboard</span></a></li>
+          <li><a href="donationhistory.html" class="nav-link"><span class="link">Donation History</span></a></li>
+          <li><a href="edit profile.html" class="nav-link"><span class="link">Edit Profile</span></a></li>
+          <li><a href="annual receipt.html" class="nav-link"><span class="link">Annual Receipts</span></a></li>
+          <li><a href="donationhistory.html" class="nav-link"><span class="link">Recurring Donations</span></a></li>
+        </ul>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </aside>
+
+      <section class="main-content">
+        <div class="stats">
+          <div class="card"><h2>4</h2><p>NUMBER OF DONATIONS</p></div>
+          <div class="card"><h2>$165</h2><p>LIFETIME DONATIONS</p></div>
+          <div class="card"><h2>$156</h2><p>AVERAGE DONATIONS</p></div>
+        </div>
+
+        <div class="recent-donations">
+          <h3>Recent Donations</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>DONATIONS</th>
+                <th>FORM</th>
+                <th>DATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>5000<br><small>ID:2</small></td>
+                <td><strong>Donation form</strong></td>
+                <td>11-05-2024</td>
+                <td class="status">● Completed <a href="annual receipt.html">View Receipt →</a></td>
+              </tr>
+              <tr>
+                <td>2000<br><small>ID:4</small></td>
+                <td><strong>Donation form</strong></td>
+                <td>22-10-2024</td>
+                <td class="status">● Completed <a href="annual receipt.html">View Receipt →</a></td>
+              </tr>
+              <tr>
+                <td>1500<br><small>ID:5</small></td>
+                <td><strong>Donation form</strong></td>
+                <td>01-09-2024</td>
+                <td class="status">● Completed <a href="annual receipt.html">View Receipt →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h2>SAFE HAVEN</h2>
+      <p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation centers near you.</p>
+      <a href="donation-form.html" class="nav-link"><button class="donate-btn">DONATE NOW ❤</button></a>
+    </div>
+    <div class="footer-section">
+      <h3>CONTACTS</h3>
+      <p>📍 Sialkot, Punjab 51310</p>
+      <p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+      <p>📞 052-6078639</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+  // Sidebar menu toggle
+  const navBar = document.querySelector(".top_bar"),
+        menuBtns = document.querySelectorAll(".menu-icon"),
+        overlay = document.querySelector(".overlay");
+  menuBtns.forEach(btn => btn.addEventListener("click", () => navBar.classList.toggle("open")));
+  overlay.addEventListener("click", () => navBar.classList.remove("open"));
+
+  // Redirect to login if not authenticated
+  document.addEventListener("DOMContentLoaded", () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const token = localStorage.getItem("token");
+
+    if (!user || !token) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    // Update dashboard info dynamically
+    const userNameElem = document.getElementById("userName");
+    const welcomeMsg = document.getElementById("welcomeMsg");
+    userNameElem.textContent = user.username || "User";
+    welcomeMsg.textContent = `Welcome back, ${user.username || "User"}!`;
+  });
+
+  // Logout
+  const logoutBtn = document.getElementById("logoutBtn");
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const user = JSON.parse(localStorage.getItem('user'));
+  if (!user) return;
+
+  // Update user name
+  const userNameElements = document.querySelectorAll('.user-details strong');
+  userNameElements.forEach(el => el.textContent = user.username || user.name);
+
+  // Update other info if needed
+  const lastDonation = document.querySelector('.user-details p:nth-child(2)');
+  if (lastDonation) lastDonation.textContent = "Last donation: just now"; // dynamic value later
+
+  const donorFor = document.querySelector('.user-details p:nth-child(3)');
+  if (donorFor) donorFor.textContent = `Donor since: ${new Date().toLocaleDateString()}`; // example
+});
+</script>
+<script>
+fetch("http://localhost:5000/api/auth/login", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email, password })
+})
+.then(res => res.json())
+.then(response => {
+    if (response.token) {
+        // Save the whole user object in localStorage
+        localStorage.setItem("user", JSON.stringify(response.user));
+
+        // Redirect to dashboard
+        window.location.href = "dashboard.html";
+    } else {
+        alert(response.error || "Login failed");
+    }
+});
+</script>
+
+</body>
+</html>

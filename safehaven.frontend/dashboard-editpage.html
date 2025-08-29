@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="user-dashboard.css">
+  	<link rel="stylesheet" type="text/css" href="dashboard-editpage.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" type="text/css" href="safe.haven.css">
+    
+	<title>edit page dashboard</title>
+</head>
+<body>
+
+
+    <div class="background-wrapper">
+    <div class="dashboard-container">	
+    <section class="user-info">
+    <div class="avatar">
+<img id="profileImg" src="logo.jpg" alt="Profile Image">
+    </div>
+    <div class="user-details">
+      <p><strong>SOS VILLAGE</strong></p>
+      <p>Last Checked 17 sec ago</p> 
+    </div>
+  </section>
+
+  <!-- Main Dashboard Area -->
+  <main class="dashboard">
+    <aside class="sidebar">
+      <ul>
+        <li class="list">
+			<a href="dashboard-org.html" class="nav-link">
+			<span class="link">Dashboard</span>
+		</a></li>
+		  <li class="list">
+			<a href="donationhistry-org.html" class="nav-link">
+			<span class="link">Donation History</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-editpage.html" class="nav-link">
+			<span class="link">Edit Profile</span>
+		</a></li>
+		 <li class="list">
+			<a href="org.html" class="nav-link">
+			<span class="link"> Create web-page</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-org-REVIEW.html" class="nav-link">
+			<span class="link">Review</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-org-contact.html" class="nav-link">
+			<span class="link">Complain</span>
+		</a></li>
+      </ul>
+    </aside>
+
+ <section class="profile-form">
+      <h2>Edit Profile</h2>
+      
+      <label for="name">Organization Name</label>
+      <input type="text" id="name" placeholder="Enter your organization name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" placeholder="Enter phone number">
+ <button id="changeImgBtn">Change Image</button>
+        <input type="file" id="imgUpload" accept="image/*" style="display:none">
+      <button>Save Changes</button>
+    </section>
+
+  </main>
+</div>
+</div>
+  <!-- Footer -->
+ 
+	<footer>
+		<div class="footer-container">
+			<div class="footer-logo">
+				<h2>SAFE HAVEN</h2>
+				<p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation
+					centers near you.</p>
+					<a href="donation-form.html" class="nav-link">
+				<button class="donate-btn">DONATE NOW ❤</button>
+					</a>
+			</div>
+			<div class="footer-section">
+				<h3>CONTACTS</h3>
+				<p>📍 Sialkot, Punjab 51310</p>
+				<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+				<p>📞 052-6078639</p>
+
+			</div>
+
+			<div class="footer-section">
+				<h3>NONPROFITS</h3>
+				<ul>
+					<li><a href="#"> Nonprofit Resources</a></li>
+					<li><a href="#">Corporate Giving Resources</a></li>
+					<li><a href="#">Corporate Gift Cards</a></li>
+					<li><a href="#">CSR Made Simple</a></li>
+					<li><a href="#">Start an Application</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h3>DONORS</h3>
+				<ul>
+					<li><a href="#">Give or Redeem Gift Cards</a></li>
+					<li><a href="#">Donate in Honor</a></li>
+					<li><a href="#">Project of the Month Club</a></li>
+					<li><a href="#">Start a Fundraiser</a></li>
+					<li><a href="#">Donor Resources</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>Terms of Use | Privacy Environmental Policy</p>
+			<p>Copyright © 2024 Safehaven by <a href="#">3idiots</a>. All Rights Reserved.</p>
+
+		</div>
+	</footer>
+  <script type="text/javascript">
+
+    // Profile Image Change
+    const profileImg = document.getElementById('profileImg');
+    const imgUpload = document.getElementById('imgUpload');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+
+    changeImgBtn.addEventListener('click', () => {
+      imgUpload.click();
+    });
+
+    imgUpload.addEventListener('change', () => {
+      const file = imgUpload.files[0];
+      if(file){
+        const reader = new FileReader();
+        reader.onload = () => {
+          profileImg.src = reader.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orphanage & Donation Registration</title>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" type="text/css" href="safe.haven.css">
+</head>
+<style>
+.search-box .icons {
+margin-top: 2%;
+
+    }
+		  /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+            background-color:lightblue;
+      color: #333;
+	  height: 300px;
+	  gap: 240px;
+	margin-top: 70px;
+    }
+    .hero-text {
+      width: 100%;
+    }
+    .hero-text h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      margin-bottom: 25px;
+      font-size: 16px;
+      line-height: 1.5;
+	  justify-content:end;
+    }
+    .hero-image img {
+      max-width: 1400px;
+	   margin-top: 200px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }}
+    body{
+        font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  justify-content: center;
+  align-items: center;  
+    }
+    .body1 {
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 80px 0;
+    display: flex;
+}
+.form-container {
+  background: rgb(137, 208, 255);
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 5px 10px 50px darkcyan ;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%; 
+  padding: 10px;
+  background: #eaf0f4;
+  color: rgb(17, 10, 10);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+background-color: rgb(229, 232, 236);
+}
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.log{
+	padding: 5%;
+}
+.log a{
+	color: white;
+
+}
+.footer{
+    margin-top: 150px;
+}
+
+/* Message styles */
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Debug panel */
+.debug-panel {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.9);
+  color: #00ff00;
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 400px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  z-index: 1000;
+  display: none;
+}
+
+.debug-panel.show {
+  display: block;
+}
+
+.debug-log {
+  margin: 2px 0;
+  padding: 2px 0;
+}
+</style>
+<body>
+	<div class="top_bar">
+		<div class="logo">
+			<a href="safe.haven.html" >
+			<img src="download.png" height="110px" width="110px" alt="logo">
+		</a>
+		</div>
+
+		<div class="web_name">
+			<a href="safe.haven.html" class="nav-link" style="color: black;">
+			<p>SAFE HAVEN</p>
+			</a>
+		</div>
+
+		<div class="search-box">
+      <input type="text"  id="searchInput" placeholder="Search for pages..." >
+      <label for="" class="icons">
+        <i class='bx bx-search-alt'></i>
+      </label>
+    </div>
+    <div id="searchResults"  class="search-results"></div>
+		<div class="menu">
+			<i class='bx bx-menu menu-icon'></i>
+		</div>
+
+		<div class="side_bar">
+			<div class="web_name1">
+				<i class='bx bx-menu menu-icon'></i>
+				<span>SAFE HAVEN</span>
+			</div>
+			<div class="side_bar_inner">
+				<ul>
+					<li class="list">
+						<a href="safe.haven.html" class="nav-link">
+							<i class='bx bx-home-heart icon'></i>
+							<span class="link">Home</span>
+						</a>
+					</li>
+					<li class="list">
+						<a href="About us.html" class="nav-link">
+							<i class='bx bxs-user-check icon'></i>
+							<span class="link">About Us </span></a>
+						<div class="dropdown-menu">
+					</li>
+					<li class="list">
+						<a href="donation-form.html" class="nav-link">
+							<i class='bx bx-donate-heart icon'></i>
+							<span class="link">Donate Now!</span>
+						</a>
+					</li>
+
+
+
+					<li class="list">
+						<a href="" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Where To Donate<i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">hospital<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">donation center<i class='bx bxs-right-arrow'></i></span>
+									</a>
+								
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">orphanages<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li class="list">
+						<a href="FAQ.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">FAQ</span>
+						</a>
+					</li>
+	<li class="list">
+						<a href="contact-us1.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Contact us</i></span>
+						</a>
+
+					</li>
+						<li class="list">
+						<a href="news.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Review</i></span>
+						</a>
+
+					</li>
+					<li class="list">
+						<a href="#" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Login/SignUp <i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="signup.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As a User</span>
+									</a>
+								</li>
+
+							</ul>
+					
+							<ul>
+								<li class="list">
+									<a href="org-reg.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As an Organization</span>
+									</a>
+								</li>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<div class="bottom-content">
+					<h3>CONTACTS</h3>
+					<p>📍 Sialkot, Punjab 51310</p>
+					<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+					<p>📞 052-6078639</p>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="overlay"></section>
+
+  <!-- Debug Panel -->
+  <div id="debugPanel" class="debug-panel">
+    <div style="margin-bottom: 10px; color: #ffff00;">
+      <strong>🔍 Registration Debug Log</strong>
+      <button onclick="toggleDebug()" style="float: right; background: #ff4757; color: white; border: none; padding: 2px 6px; border-radius: 3px; font-size: 10px;">Hide</button>
+    </div>
+    <div id="debugLog"></div>
+  </div>
+ 
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Unlock Your Safe Space</h1>
+      <p>🌟 Joining Safe Haven was more than signing up—it felt like stepping into a family. Now, every click I make helps build brighter futures.💖</p>   
+    </div>
+    <div class="hero-image">
+      <img src="reg.png" alt="Donation Illustration" width="450px">
+    </div>
+  </section>
+
+  <div class="body1">
+    <div class="form-container">
+      <h2>Orphanage & Donation Center Registration</h2>
+
+      <form id="regForm">
+        <!-- Select type -->
+        <label for="role">Register As</label>
+        <select id="role" name="role" required>
+          <option value="">Select</option>
+          <option value="orphanage">Orphanage</option>
+          <option value="donation">Donation Center</option>
+          
+        </select>
+
+        <!-- Common Fields -->
+        <label for="name">Organization/Donor Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" required></textarea>
+
+        <!-- Orphanage Fields -->
+        <div id="orphanageFields" style="display:none;">
+          <label for="regNo">Registration Number</label>
+          <input type="text" id="regNo" name="regNo">
+
+          <label for="services">Type of Services</label>
+          <select id="services" name="services">
+            <option value="">Select</option>
+            <option value="shelter">Shelter</option>
+            <option value="education">Education</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+
+        <!-- Donation Fields -->
+        <div id="donationFields" style="display:none;">
+          <label for="donationType">Donation Type</label>
+          <select id="donationType" name="donationType">
+            <option value="">Select</option>
+            <option value="money">Money</option>
+            <option value="food">Food</option>
+            <option value="clothes">Clothes</option>
+            <option value="books">Books</option>
+            <option value="others">Others</option>
+          </select>
+
+          <label for="amount">Amount / Quantity</label>
+          <input type="text" id="amount" name="amount">
+        </div>
+
+        <!-- Password -->
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6">
+
+        <button type="submit" id="submitBtn">Register</button>
+        <p class="log">Already Have An Account.
+          <a href="org-login.html" id="loginLink"><b>Login Here!</b></a>
+
+        </p>
+      </form>
+
+      <!-- Message Display -->
+      <div id="messageDiv"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <h2>SAFE HAVEN</h2>
+        <p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation centers near you.</p>
+        <a href="donation-form.html" class="nav-link">
+          <button class="donate-btn">DONATE NOW ❤</button>
+        </a>
+      </div>
+      <div class="footer-section">
+        <h3>CONTACTS</h3>
+        <p>📍 Sialkot, Punjab 51310</p>
+        <p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+        <p>📞 052-6078639</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>NONPROFITS</h3>
+        <ul>
+          <li><a href="#">Nonprofit Resources</a></li>
+          <li><a href="#">Corporate Giving Resources</a></li>
+          <li><a href="#">Corporate Gift Cards</a></li>
+          <li><a href="#">CSR Made Simple</a></li>
+          <li><a href="#">Start an Application</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>DONORS</h3>
+        <ul>
+          <li><a href="#">Give or Redeem Gift Cards</a></li>
+          <li><a href="#">Donate in Honor</a></li>
+          <li><a href="#">Project of the Month Club</a></li>
+          <li><a href="#">Start a Fundraiser</a></li>
+          <li><a href="#">Donor Resources</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Terms of Use | Privacy Environmental Policy</p>
+      <p>Copyright © 2024 Safehaven by <a href="#">3idiots</a>. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script>
+document.getElementById("regForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const originalBtnText = submitBtn.textContent;
+
+    const formData = {
+        role: document.getElementById("role").value,
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    if (formData.role === 'orphanage') {
+        formData.regNo = document.getElementById("regNo").value.trim() || null;
+        formData.services = document.getElementById("services").value || null;
+    } else if (formData.role === 'donation') {
+        formData.donationType = document.getElementById("donationType").value || null;
+        formData.amount = document.getElementById("amount").value.trim() || null;
+    }
+
+    if (!formData.role || !formData.name || !formData.email || !formData.phone || !formData.address || !formData.password) {
+        alert('Please fill all required fields');
+        return;
+    }
+
+    submitBtn.textContent = 'Registering...';
+    submitBtn.disabled = true;
+
+    try {
+        const response = await fetch('http://localhost:5000/api/auth/register', {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('✅ Registration successful! Redirecting to login...');
+            setTimeout(() => {
+                window.location.href = `org-login[1].html?email=${encodeURIComponent(formData.email)}`;
+            }, 2000);
+        } else {
+            alert(`❌ Registration failed: ${result.error || result.message}`);
+        }
+
+    } catch (error) {
+        alert(`❌ Registration failed: ${error.message}`);
+    } finally {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+    }
+});
+    const navBar = document.querySelector(".top_bar"),
+    menuBtns = document.querySelectorAll(".menu-icon"),
+    overlay = document.querySelector(".overlay");
+    
+        menuBtns.forEach((menuBtn) => {
+        menuBtn.addEventListener("click", () => {
+          navBar.classList.toggle("open");
+        });
+      });
+        overlay.addEventListener("click", () => {
+        navBar.classList.remove("open");
+      });
+        const siteIndex = [
+    { title: "Home", url: "safe.haven.html"},
+    { title: "About us", url: "About us.html" },
+    { title: "Donations", url: "donation-form.html"},
+    { title: "Where To Donate", url: "listing .html"},
+    { title: "Orphanage", url: "orphanage.html" },
+    { title: "Donation-center", url: "donation-center-page.html"},
+    { title: "Review", url: "news.html"},
+    { title: "Contact-us", url: "contact-us1.html"},
+    { title: "Signup as user", url: "signup.html"},
+    { title: "Login as user", url: "signup.html"},
+    { title: "Signup as an organization", url: "org-reg.html"},
+    { title: "Login as organization", url: "signup.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", () => {
+    const query = searchInput.value.toLowerCase();
+    searchResults.innerHTML = "";
+
+    if (query.length === 0) {
+        searchResults.classList.remove("show");
+        return;
+    }
+
+    const filtered = siteIndex.filter(item => item.title.toLowerCase().includes(query));
+
+    filtered.forEach(item => {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title;
+        searchResults.appendChild(link);
+    });
+
+    if (filtered.length > 0) {
+        searchResults.classList.add("show");
+    } else {
+        searchResults.classList.remove("show");
+    }
+});
+
+
+</script>
+<script>
+const loginLink = document.getElementById('loginLink');
+const emailInput = document.getElementById('email');
+
+emailInput.addEventListener('input', () => {
+    loginLink.href = `org-login.html?email=${encodeURIComponent(emailInput.value)}`;
+});
+</script>
+
+
+</body>
+</html>

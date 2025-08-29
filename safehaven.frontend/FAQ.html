@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>FAQ-PAGE</title>
+	<link rel="stylesheet" type="text/css" href="FAQ.css">
+	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" type="text/css" href="safe.haven.css">
+</head>
+
+<body>
+	<!------ top bar   ----->
+	<div class="top_bar">
+		<div class="logo">
+			<a href="safe.haven.html" >
+			<img src="download.png" height="110px" width="110px" alt="logo">
+		</a>
+		</div>
+
+		<div class="web_name">
+			<a href="safe.haven.html" class="nav-link" style="color: black;">
+			<p>SAFE HAVEN</p>
+			</a>
+		</div>
+
+	<div class="search-box">
+			<input type="text"  id="searchInput" placeholder="Search for pages..." >
+			<label for="" class="icons">
+				<i class='bx bx-search-alt'></i>
+			</label>
+		</div>
+		<div id="searchResults"  class="search-results"></div>
+		<div class="menu">
+			<i class='bx bx-menu menu-icon'></i>
+		</div>
+
+		<div class="side_bar">
+			<div class="web_name1">
+				<i class='bx bx-menu menu-icon'></i>
+				<span>SAFE HAVEN</span>
+			</div>
+			<div class="side_bar_inner">
+				<ul>
+					<li class="list">
+						<a href="safe.haven.html" class="nav-link">
+							<i class='bx bx-home-heart icon'></i>
+							<span class="link">Home</span>
+						</a>
+					</li>
+					<li class="list">
+						<a href="About us.html" class="nav-link">
+							<i class='bx bxs-user-check icon'></i>
+							<span class="link">About Us </span></a>
+						<div class="dropdown-menu">
+					</li>
+					<li class="list">
+						<a href="donation-form.html" class="nav-link">
+							<i class='bx bx-donate-heart icon'></i>
+							<span class="link">Donate Now!</span>
+						</a>
+					</li>
+
+
+
+					<li class="list">
+						<a href="" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Where To Donate<i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">hospital<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">donation center<i class='bx bxs-right-arrow'></i></span>
+									</a>
+								
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">orphanages<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li class="list">
+						<a href="FAQ.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">FAQ</span>
+						</a>
+					</li>
+	<li class="list">
+						<a href="contact-us1.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Contact us</i></span>
+						</a>
+
+					</li>
+						<li class="list">
+						<a href="news.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Review</i></span>
+						</a>
+
+					</li>
+					<li class="list">
+						<a href="#" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Login/SignUp <i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="signup.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As a User</span>
+									</a>
+								</li>
+
+							</ul>
+					
+							<ul>
+								<li class="list">
+									<a href="org-reg.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As an Organization</span>
+									</a>
+								</li>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<div class="bottom-content">
+					<h3>CONTACTS</h3>
+					<p>📍 Sialkot, Punjab 51310</p>
+					<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+					<p>📞 052-6078639</p>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="overlay"></section>
+	<!---- page ---->
+	<!-- header -->
+	<div class="faq-header">
+		<h1 class="faq-title"> FAQ</h1>
+		<p class="faq-desc1">
+			Need Help?</p>
+
+		<h2 class="faq-desc2">The Answers to All Your Questions</h2>
+		<p class="faq-desc3">
+			Find answers to common questions about donations, orphanages, and how our platform works.
+			Need more help? <b>Contact us! </b>😊
+		</p>
+		<!---search-->
+		<div class="faq-search">
+  <input type="text" id="faqSearch" placeholder="Search FAQs...">
+  <button onclick="searchFAQ()">Search</button>
+</div>
+		</div>
+	</div>
+
+	<!---faq questions-->
+	<div class="faq">
+		<div class="faq-name">
+
+			<img class="faq-img" src="questionairs.jpg" width="95%" height="80%" alt="questions">
+
+		</div>
+		<div class="faq-box" id="faq-box">
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-1">
+				<label class="faq-title2" for="faq-trigger-1">What mode of payment from outside Pakistan?</label>
+				<div class="faq-details">
+					<p>You can donate through our website following our online portal or through our Bank Account No.
+					</p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-2">
+				<label class="faq-title2" for="faq-trigger-2">Where can I view my donation history?</label>
+				<div class="faq-details">
+					<p>You can view your entire donation history directly from your account dashboard on our website.
+					</p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-3">
+				<label class="faq-title2" for="faq-trigger-3">How secure is my donation?</label>
+				<div class="faq-details">
+					<p>We take your security very seriously. Our website uses secure encryption technology to protect
+						your personal information and your payment details.</p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-4">
+				<label class="faq-title2" for="faq-trigger-4">How is my donation used?</label>
+				<div class="faq-details">
+					<p>Your donation is used to support the many needs of the orphans, the poor and the needy we serve,
+						including education, healthcare, nutrition, and living expenses. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-5">
+				<label class="faq-title2" for="faq-trigger-5">How can I update my profile information or payment
+					details?</label>
+				<div class="faq-details">
+					<p>You can update your profile information, payment details, and other account settings directly
+						from your account dashboard on our website. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-6">
+				<label class="faq-title2" for="faq-trigger-6">Can I change or cancel my monthly donation?</label>
+				<div class="faq-details">
+					<p>Yes, you can change or cancel your monthly donation at any time from your account dashboard on
+						our website. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-7">
+				<label class="faq-title2" for="faq-trigger-7">How do I set up a monthly donation?</label>
+				<div class="faq-details">
+					<p>To set up a monthly donation, select the 'Monthly' option when you click on the 'Donate' button on our website. Follow the prompts to set up your recurring contribution. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-8">
+				<label class="faq-title2" for="faq-trigger-8">How do I make a one-time donation?</label>
+				<div class="faq-details">
+					<p>You can make a one-time donation by clicking on the 'Donate' button on our website, selecting the 'One-time' option, and following the prompts to complete your donation. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-9">
+				<label class="faq-title2" for="faq-trigger-9">What is the difference between a one-time and monthly donation?</label>
+				<div class="faq-details">
+					<p>A one-time donation is a single, lump-sum contribution to our organization. A monthly donation is a recurring contribution that you commit to give every month, providing consistent support to our cause. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-10">
+				<label class="faq-title2" for="faq-trigger-10">I forgot my account password, how can I retrieve it?</label>
+				<div class="faq-details">
+					<p>No worries, it happens. Click on the 'Forgot Password' option on the login page and follow the instructions to reset your password.</p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-11">
+				<label class="faq-title2" for="faq-trigger-11">How do I update my personal information?</label>
+				<div class="faq-details">
+					<p>You can update your personal information by logging into your account and accessing the 'Profile' or 'Settings' section. Make sure to save changes before exiting. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-12">
+				<label class="faq-title2" for="faq-trigger-12">Can I change or cancel my monthly donation?</label>
+				<div class="faq-details">
+					<p>Yes, you can change or cancel your monthly donation at any time from your account dashboard on
+						our website. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-13">
+				<label class="faq-title2" for="faq-trigger-13">What is the mission of Safe Haven?</label>
+				<div class="faq-details">
+					<p>Safe Haven's mission is to bridge the gap between compassionate donors and under-resourced orphanages by providing a centralized, transparent, and user-friendly platform for donations and support. It aims to simplify the process of helping orphanages and ensure that contributions make a real, trackable impact. </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-14">
+				<label class="faq-title2" for="faq-trigger-14">What services does Safe Haven offer?</label>
+				<div class="faq-details">
+					<p>Safe Haven offers: <br>
+						<ul>
+<li>Verified orphanage listings with detailed profiles </li>
+<li>Secure donation portal for monetary and in-kind support</li>
+<li>location-based search for nearby orphanages</li>
+<li>time notifications of urgent needs and donation drives</li>
+<li> reviews and feedback to build trust</li>
+<li>location tracking and transparency features</li>
+<li>Admin tools for orphanage management</li>
+</ul> </p>
+				</div>
+			</div>
+			<div class="faq-wrapper">
+				<input type="checkbox" class="faq-trigger" id="faq-trigger-15">
+				<label class="faq-title2" for="faq-trigger-15">How can I get involved with Safe Haven?</label>
+				<div class="faq-details">
+					<p>You can get involved with Safe Haven in several meaningful ways. Start by registering as a donor to contribute either monetary donations or essential items directly to verified orphanages. You can also search for local orphanages and support their specific needs based on location or urgency. </p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+<footer>
+		<div class="footer-container">
+			<div class="footer-logo">
+				<h2>SAFE HAVEN</h2>
+				<p>Connecting donors with those in need. Find, support, and contribute to orphanages and donation
+					centers near you.</p>
+			<a href="donation-form.html" class="nav-link">
+				<button class="donate-btn">DONATE NOW ❤</button>
+					</a>
+			</div>
+
+			<div class="footer-section">
+				<h3>CONTACTS</h3>
+				<p>📍 Sialkot, Punjab 51310</p>
+				<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+				<p>📞 052-6078639</p>
+
+			</div>
+
+			<div class="footer-section">
+				<h3>NONPROFITS</h3>
+				<ul>
+					<li><a href="#"> Nonprofit Resources</a></li>
+					<li><a href="#">Corporate Giving Resources</a></li>
+					<li><a href="#">Corporate Gift Cards</a></li>
+					<li><a href="#">CSR Made Simple</a></li>
+					<li><a href="#">Start an Application</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h3>DONORS</h3>
+				<ul>
+					<li><a href="#">Give or Redeem Gift Cards</a></li>
+					<li><a href="#">Donate in Honor</a></li>
+					<li><a href="#">Project of the Month Club</a></li>
+					<li><a href="#">Start a Fundraiser</a></li>
+					<li><a href="#">Donor Resources</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>Terms of Use | Privacy Environmental Policy</p>
+			<p>Copyright © 2024 Safehaven by <a href="#">3idiots</a>. All Rights Reserved.</p>
+
+		</div>
+	</footer>
+	<script type="text/javascript">
+	const navBar = document.querySelector(".top_bar"),
+			menuBtns = document.querySelectorAll(".menu-icon"),
+			overlay = document.querySelector(".overlay");
+			  const sidebar = document.querySelector('.side_bar');
+
+
+		menuBtns.forEach((menuBtn) => {
+			menuBtn.addEventListener("click", () => {
+				navBar.classList.toggle("open");
+				   overlay.classList.toggle('open');
+			});
+		});
+
+			   overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+		navBar.classList.remove("open");
+		});
+const siteIndex = [
+    { title: "Home", url: "safe.haven.html"},
+    { title: "About us", url: "About us.html" },
+    { title: "Donations", url: "donation-form.html"},
+    { title: "Where To Donate", url: "listing .html"},
+    { title: "Orphanage", url: "orphanage.html" },
+    { title: "Donation-center", url: "donation-center-page.html"},
+    { title: "Review", url: "news.html"},
+    { title: "Contact-us", url: "contact-us1.html"},
+    { title: "Signup as user", url: "signup.html"},
+    { title: "Login as user", url: "signup.html"},
+    { title: "Signup as an organization", url: "org-reg.html"},
+    { title: "Login as organization", url: "signup.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", () => {
+    const query = searchInput.value.toLowerCase();
+    searchResults.innerHTML = "";
+
+    if (query.length === 0) {
+        searchResults.classList.remove("show");
+        return;
+    }
+
+    const filtered = siteIndex.filter(item => item.title.toLowerCase().includes(query));
+
+    filtered.forEach(item => {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title;
+        searchResults.appendChild(link);
+    });
+
+    if (filtered.length > 0) {
+        searchResults.classList.add("show");
+    } else {
+        searchResults.classList.remove("show");
+    }
+});
+function searchFAQ() {
+    let input = document.getElementById("faqSearch").value.toLowerCase();
+    let faqWrappers = document.querySelectorAll(".faq-wrapper");
+
+    faqWrappers.forEach(wrapper => {
+      let question = wrapper.querySelector("label").innerText.toLowerCase();
+
+      if (question.includes(input)) {
+        wrapper.style.display = "block"; // Show matching question
+      } else {
+        wrapper.style.display = "none"; // Hide non-matching question
+      }
+    });
+  }
+
+  // Live search (works while typing)
+  document.getElementById("faqSearch").addEventListener("keyup", searchFAQ);
+	</script>
+
+</body>
+
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donation History</title>
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body {background: linear-gradient(to bottom, cadetblue 50%, white 50%);min-height: 100vh;font-family: sans-serif;}
+
+    .background-wrapper {max-width: 1200px;margin: 0 auto;padding: 1rem;}
+    .dashboard-container {background-color: white;border-radius: 10px;overflow: hidden;box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+
+    /* ✅ Navigation Bar */
+    .top_bar {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      width: 100%;
+      background-color: rgb(118, 191, 194);
+      margin: auto;
+      left: 0;
+      top: 0;
+      border-radius: 5px;
+      z-index: 999;
+      padding: 0 20px;
+    }
+    .logo {width: 100px;height: 100px;margin-top: 10px;}
+    .web_name {font-size: 34px;font-family: Century Gothic;color: black;}
+    .search-box {
+      max-width: 280px;width: 100%;height: 40px;
+      position: relative;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.25);
+      border-radius: 25px;
+    }
+    .search-box input {
+      position: absolute;height: 100%;width: 100%;
+      border-radius: 25px;background: white;
+      border: none;outline: none;padding-left: 30px;
+      font-size: 18px;
+    }
+    .search-box .icons {
+      position: absolute;right: -2px;top: 0;width: 50px;
+      background-color: lightcyan;height: 100%;
+      border-radius: 0 25px 25px 0;text-align: center;
+      line-height: 50px;font-size: 22px;color: grey;
+    }
+    .search-box .icons:hover {background-color: lightblue;}
+    .menu {display: flex;align-items: center;margin: 0 24px;cursor:pointer;}
+    .menu-icon {font-size: 24px;color: black;}
+
+    .side_bar {
+      width: 240px;height: 100%;
+      background-color: aliceblue;
+      position: fixed;left: -100%;top: 0;
+      padding: 20px 0;transition: all 0.5s ease-in;
+      z-index: 999;
+    }
+    .open .side_bar {left: 0;}
+    .side_bar_inner {display: flex;flex-direction: column;justify-content: space-between;height: 96%;}
+    .list {list-style: none;}
+    .nav-link {display: flex;align-items: center;padding: 14px 12px;text-decoration: none;color:black;}
+    .list:hover {background-color: aliceblue;}
+    .icon {margin-right: 5px;font-size: 24px;color: black;}
+    .link {font-size: 20px;font-weight: 400;}
+    .bottom-content {margin-top: 30%;padding: 12px;background: white;}
+
+    .overlay {
+      position: fixed;top: 0;left: -100%;
+      width: 200%;height: 100vh;
+      background: rgba(0,0,0,0.4);opacity: 0;
+      transition: all 0.4s ease;
+      pointer-events: none;
+    }
+    .overlay.open {left: 0;opacity: 1;pointer-events: auto;}
+
+    /* ✅ User Info */
+    .user-info {margin-top: 90px;display: flex;align-items: center;background-color: #f5f5f5;padding: 15px 20px;border-bottom: 1px solid #ccc;}
+    .avatar {width: 80px;height: 80px;border-radius: 50%;overflow: hidden;border: 3px solid #00a8a8;display: flex;align-items: center;justify-content: center;background-color: #f0f0f0;}
+    .avatar img {width: 100%;height: 100%;object-fit: cover;}
+    .user-details {margin-left: 15px;}
+
+    /* ✅ Dashboard */
+    .dashboard {margin-top: 20px;display: flex;}
+    .sidebar {width: 200px;background-color: #f0f0f0;padding-top: 20px;}
+    .sidebar ul {list-style: none;padding: 0;}
+    .sidebar li {padding: 10px 20px;cursor: pointer;}
+    .sidebar li.active {background-color: white;border-left: 4px solid black;}
+
+    .donation-history {background: white;padding: 20px;max-width: 900px;margin: auto;margin-bottom: 40px;border-radius: 8px;box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);}
+    h3 {margin-bottom: 20px;font-weight: normal;}
+    .donation-table {width: 100%;}
+    .table-header {display: grid;grid-template-columns: 1fr 1fr 1fr 1fr;background: #f0f0f0;padding: 12px 16px;font-weight: bold;border-top: 1px solid #ccc;border-bottom: 1px solid #ccc;}
+    .donation-row {display: grid;grid-template-columns: 1fr 1fr 1fr 1fr;background: #f9f9f9;padding: 16px;border-bottom: 1px solid #ccc;transition: background 0.3s;}
+    .donation-row:hover {background: #f1f1f1;}
+    .donation-cell {display: flex;flex-direction: column;justify-content: center;}
+    .donation-id {font-size: 12px;color: gray;background: #ededed;padding: 3px 8px;border-radius: 6px;margin-top: 6px;width: fit-content;}
+    .status {color: #008080;font-weight: bold;}
+    .dot {display: inline-block;width: 8px;height: 8px;background: #0db9c4;border-radius: 50%;margin-right: 6px;}
+    .receipt-link {font-weight: normal;font-size: 13px;margin-top: 6px;}
+    .receipt-link a {color: #0db9c4;text-decoration: none;}
+  </style>
+</head>
+<body>
+
+<!-- ✅ Navigation -->
+<div class="top_bar">
+  <div class="logo">
+    <a href="safe.haven.html"><img src="download.png" height="110" width="110" alt="logo"></a>
+  </div>
+  <div class="web_name">
+    <a href="safe.haven.html" style="color: black; text-decoration:none;">SAFE HAVEN</a>
+  </div>
+  <div class="search-box">
+    <input type="text" placeholder="Search...">
+    <label class="icons"><i class='bx bx-search-alt'></i></label>
+  </div>
+  <div class="menu">
+    <i class='bx bx-menu menu-icon'></i>
+  </div>
+</div>
+
+<section class="overlay"></section>
+
+<div class="background-wrapper">
+  <div class="dashboard-container">
+
+    <!-- ✅ User Info -->
+    <section class="user-info">
+      <div class="avatar"><img src="avatar.jpeg" alt="Avatar"></div>
+      <div class="user-details">
+        <p><strong id="userName">Guest</strong></p>
+        <p id="welcomeMsg">Welcome back!</p>
+      </div>
+    </section>
+
+    <!-- ✅ Main Dashboard -->
+    <main class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <ul>
+          <li class="list"><a href="dashboard-org.html" class="nav-link"><span class="link">Dashboard</span></a></li>
+          <li class="list"><a href="donationhistory-org.html" class="nav-link"><span class="link">Donation History</span></a></li>
+          <li class="list"><a href="dashbaord-editpage.html" class="nav-link"><span class="link">Edit Profile</span></a></li>
+          <li class="list"><a href="org.html" class="nav-link"><span class="link">Create web-page</span></a></li>
+          <li class="list"><a href="dashboard-org-REVIEW.html" class="nav-link"><span class="link">Review</span></a></li>
+          <li class="list">
+      <a href="dashboard-org-contact.html" class="nav-link">
+      <span class="link">Complain</span>
+        </ul>
+      </aside>
+
+      <!-- Donation History Table -->
+      <div class="donation-history">
+        <h3>📅 <span id="total-donations">0</span> Total Donations</h3>
+        <div class="donation-table">
+          <div class="table-header">
+            <div>DONOR</div>
+            <div>AMOUNT</div>
+            <div>FORM</div>
+            <div>DATE</div>
+            <div>STATUS</div>
+          </div>
+          <div id="donation-rows"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+async function loadDonations() {
+  try {
+    // ✅ Show org email instead of username
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && user.email) {
+      document.getElementById("userName").textContent = user.name;
+    }
+
+    // ✅ Fetch ALL donations for org
+    const response = await fetch("http://localhost:5000/api/donations/all", {
+      headers: {
+        "Authorization": `Bearer ${localStorage.getItem("token") || ""}`
+      }
+    });
+
+    const donations = await response.json();
+
+    const container = document.getElementById('donation-rows');
+    const totalSpan = document.getElementById('total-donations');
+    container.innerHTML = '';
+
+    if (!donations || donations.length === 0) {
+      container.innerHTML = `<div class="donation-row"><div class="donation-cell" colspan="5">No donations found</div></div>`;
+    } else {
+      donations.forEach(donation => {
+        const row = document.createElement('div');
+        row.className = 'donation-row';
+        row.style.gridTemplateColumns = "1fr 1fr 1fr 1fr 1fr"; // 5 columns now
+
+        row.innerHTML = `
+          <div class="donation-cell"><strong>${donation.donor_name || "Anonymous"}</strong></div>
+          <div class="donation-cell">
+            ${donation.amount} PKR
+            <div class="donation-id">ID: ${donation.id}</div>
+          </div>
+          <div class="donation-cell"><strong>${donation.method}</strong></div>
+          <div class="donation-cell"><strong>${new Date(donation.created_at).toLocaleDateString()}</strong></div>
+          <div class="donation-cell status">
+            <span class="dot"></span> Completed
+            <div class="receipt-link">
+              <a href="annual_receipt.html?donationId=${donation.id}">View Receipt</a> ➜
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    totalSpan.textContent = donations.length;
+  } catch (error) {
+    console.error('Error loading donations:', error);
+  }
+}
+
+window.onload = loadDonations;
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orphanage Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" type="text/css" href="safe.haven.css">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background:rgb(137, 203, 206);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+      position: fixed;
+      margin-top: 70px;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 22px;
+      border-bottom: 1px solid rgb(137, 203, 206);
+      padding-bottom: 10px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      color:rgb(137, 203, 206);
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover {
+      background:rgb(137, 203, 206);
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 240px;
+      padding: 30px;
+      flex: 1;
+      margin-top: 3%;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+.card1 p,button{
+    padding: 7px;
+}
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #f0f3f7;
+    }
+
+    /* Button */
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 7px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+
+    /* Reviews */
+    ul {
+      list-style: none;
+    }
+    ul li {
+      background: #f9fafc;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #3498db;
+      border-radius: 6px;
+    }
+
+    /* Charts */
+    canvas {
+      max-width: 500px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+	<div class="top_bar">
+		<div class="logo">
+			<a href="safe.haven.html" >
+			<img src="download.png" height="110px" width="110px" alt="logo">
+		</a>
+		</div>
+
+		<div class="web_name">
+			<a href="safe.haven.html" class="nav-link" style="color: black;">
+			<p>SAFE HAVEN</p>
+			</a>
+		</div>
+
+		<div class="search-box">
+			<input type="text"  id="searchInput" placeholder="Search for pages..." >
+			<label for="" class="icons">
+				<i class='bx bx-search-alt'></i>
+			</label>
+		</div>
+		<div id="searchResults"  class="search-results"></div>
+		<div class="menu">
+			<i class='bx bx-menu menu-icon'></i>
+		</div>
+
+		<div class="side_bar">
+			<div class="web_name1">
+				<i class='bx bx-menu menu-icon'></i>
+				<span>SAFE HAVEN</span>
+			</div>
+			<div class="side_bar_inner">
+				<ul>
+					<li class="list">
+						<a href="safe.haven.html" class="nav-link">
+							<i class='bx bx-home-heart icon'></i>
+							<span class="link">Home</span>
+						</a>
+					</li>
+					<li class="list">
+						<a href="About us.html" class="nav-link">
+							<i class='bx bxs-user-check icon'></i>
+							<span class="link">About Us </span></a>
+						<div class="dropdown-menu">
+					</li>
+					<li class="list">
+						<a href="donation-form.html" class="nav-link">
+							<i class='bx bx-donate-heart icon'></i>
+							<span class="link">Donate Now!</span>
+						</a>
+					</li>
+
+
+
+					<li class="list">
+						<a href="" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Where To Donate<i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+							
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">donation center<i class='bx bxs-right-arrow'></i></span>
+									</a>
+								
+								</li>
+								<li class="list">
+									<a href="listing .html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">orphanages<i class='bx bxs-right-arrow'></i></span>
+									</a>
+									
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li class="list">
+						<a href="FAQ.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">FAQ</span>
+						</a>
+					</li>
+	<li class="list">
+						<a href="contact-us1.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Contact us</i></span>
+						</a>
+
+					</li>
+						<li class="list">
+						<a href="news.html" class="nav-link">
+						<i class='bx bx-user icon'></i>
+							<span class="link">Review</i></span>
+						</a>
+
+					</li>
+					<li class="list">
+						<a href="#" class="nav-link">
+							<i class='bx bx-user icon'></i>
+							<span class="link">Login/SignUp <i class='bx bxs-right-arrow'></i></span>
+						</a>
+						<div class="dropdown-menu">
+							<ul>
+								<li class="list">
+									<a href="signup.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As a User</span>
+									</a>
+								</li>
+
+							</ul>
+					
+							<ul>
+								<li class="list">
+									<a href="org-reg.html" class="nav-link">
+										<i class='bx bx-log-in-circle icon'></i>
+										<span class="link">As an Organization</span>
+									</a>
+								</li>
+
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<div class="bottom-content">
+					<h3>CONTACTS</h3>
+					<p>📍 Sialkot, Punjab 51310</p>
+					<p>📧 <a href="mailto:Safehaven@mail.com">Safehaven@mail.com</a></p>
+					<p>📞 052-6078639</p>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<section class="overlay"></section>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <ul>
+        <li class="list">
+			<a href="dashboard-org.html" class="nav-link">
+			<span class="link">Dashboard</span>
+		</a></li>
+		  <li class="list">
+			<a href="donationhistry-org.html" class="nav-link">
+			<span class="link">Donation History</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-editpage.html" class="nav-link">
+			<span class="link">Edit Profile</span>
+		</a></li>
+		  <li class="list">
+			<a href="org.html" class="nav-link">
+			<span class="link"> Create web-page</span>
+		</a></li>
+		  <li class="list">
+			<a href="dashboard-org-REVIEW.html" class="nav-link">
+			<span class="link">Review</span>
+		</a></li>
+      <li class="list">
+			<a href="dashboard-org-contact.html" class="nav-link">
+			<span class="link">Complain</span>
+		</a></li>
+      </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <h1>Orphanage Dashboard</h1>
+
+    <!-- Stats -->
+    <section id="stats">
+      <div class="card">
+        <h2>Statistics</h2>
+        <canvas id="donationsChart"></canvas>
+        <canvas id="donorsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Donations -->
+    <section id="donations">
+      <div class="card">
+        <h2>Recent Donations</h2>
+        <table>
+          <thead>
+            <tr><th>Donor Name</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ali</td><td>₹ 4500</td></tr>
+            <tr><td>Haider</td><td>₹ 5000</td></tr>
+            <tr><td>Nafees</td><td>₹ 10000</td></tr>
+            <tr><td>Rehan</td><td>₹ 500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="card">
+        <h2>Reviews</h2>
+        <ul>
+          <li>“Safe Haven has truly changed lives!” – Aisha</li>
+          <li>“So easy to donate and track.” – Bilal</li>
+          <li>“Wonderful initiative for orphanages.” – Sana</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <div class="card1">
+        <h2>Orphanage Profile</h2>
+        <p><b>Name:</b> SOS Village</p>
+        <p><b>Email:</b> sos@example.com</p>
+        <p><b>Description:</b> Providing shelter, education, and care for 100+ children.</p>
+        <button>Edit Profile</button>
+      </div>
+    </section>
+
+  </div>
+  <!-- Chart Scripts -->
+  <script>
+    // Donations Chart
+    new Chart(document.getElementById("donationsChart"), {
+      type: "bar",
+      data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun"],
+        datasets: [{
+          label: "Donations (₹)",
+          data: [1200, 900, 1500, 1800, 1300, 2000],
+          backgroundColor: "#3498db",
+          borderRadius: 6
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // Donors Chart
+    new Chart(document.getElementById("donorsChart"), {
+      type: "line",
+      data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun"],
+        datasets: [{
+          label: "Donors",
+          data: [7, 8, 6, 10, 9, 12],
+          borderColor: "#2ecc71",
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        }]
+      },
+      options: { responsive: true }
+    });
+    const navBar = document.querySelector(".top_bar"),
+			menuBtns = document.querySelectorAll(".menu-icon"),
+			overlay = document.querySelector(".overlay");
+
+		menuBtns.forEach((menuBtn) => {
+			menuBtn.addEventListener("click", () => {
+				navBar.classList.toggle("open");
+			});
+		});
+		overlay.addEventListener("click", () => {
+			navBar.classList.remove("open");
+		});
+const siteIndex = [
+    { title: "Home", url: "safe.haven.html"},
+    { title: "About us", url: "About us.html" },
+    { title: "Donations", url: "donation-form.html"},
+    { title: "Where To Donate", url: "listing .html"},
+    { title: "Orphanage", url: "orphanage.html" },
+    { title: "Donation-center", url: "donation-center-page.html"},
+    { title: "Review", url: "news.html"},
+    { title: "Contact-us", url: "contact-us1.html"},
+    { title: "Signup as user", url: "signup.html"},
+    { title: "Login as user", url: "signup.html"},
+    { title: "Signup as an organization", url: "org-reg.html"},
+    { title: "Login as organization", url: "signup.html"}
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("keyup", () => {
+    const query = searchInput.value.toLowerCase();
+    searchResults.innerHTML = "";
+
+    if (query.length === 0) {
+        searchResults.classList.remove("show");
+        return;
+    }
+
+    const filtered = siteIndex.filter(item => item.title.toLowerCase().includes(query));
+
+    filtered.forEach(item => {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title;
+        searchResults.appendChild(link);
+    });
+
+    if (filtered.length > 0) {
+        searchResults.classList.add("show");
+    } else {
+        searchResults.classList.remove("show");
+    }
+});
+  </script>
+
+</body>
+</html>
